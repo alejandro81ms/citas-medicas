@@ -21,6 +21,7 @@ target/
 .env
 servicioa
 serviciob
+data
 
 ### NetBeans ###
 /nbproject/private/
