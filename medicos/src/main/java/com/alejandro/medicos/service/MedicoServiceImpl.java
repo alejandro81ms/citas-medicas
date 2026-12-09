@@ -111,6 +111,8 @@ public class MedicoServiceImpl implements MedicoService {
 
         medico.actualizarDisponibilidad(nuevaDisponibilidad);
 
+        medicoRepository.saveAndFlush(medico);
+
         log.info("Disponibilidad del médico activo con id {} cambió de {} a {}",
                 idMedico, disponibilidadAnterior, nuevaDisponibilidad);
     }

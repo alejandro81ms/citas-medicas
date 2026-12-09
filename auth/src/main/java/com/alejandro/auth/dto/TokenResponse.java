@@ -1,4 +1,3 @@
 package com.alejandro.auth.dto;
 
-public record TokenResponse() {
-}
+public record TokenResponse(String token) {}

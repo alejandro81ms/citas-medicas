@@ -9,22 +9,10 @@ spring:
     gateway:
       server:
         webflux:
-          trusted-proxies: '127\.0\.0\.1|::1|0:0:0:0:0:0:0:1'
+          x-forwarded:
+            prefix-enabled: true
 
           routes:
-            - id: ruta-servicio-a
-              uri: lb://servicio-a
-              predicates:
-                - Path=/api/saludo/**
-              filters:
-                - StripPrefix=1
-
-            - id: ruta-servicio-b
-              uri: lb://servicio-b
-              predicates:
-                - Path=/api/mensaje/**
-              filters:
-                - StripPrefix=1
 
             - id: ruta-medicos
               uri: lb://medicos
@@ -40,6 +28,14 @@ spring:
               filters:
                 - StripPrefix=2
 
+            - id: ruta-citas
+              uri: lb://citas
+              predicates:
+                - Path=/api/citas/**
+              filters:
+                - StripPrefix=2
+    loadbalancer:
+      enabled: true
 eureka:
   client:
     service-url:

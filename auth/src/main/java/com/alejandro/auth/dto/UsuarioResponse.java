@@ -1,4 +1,10 @@
 package com.alejandro.auth.dto;
 
-public record UsuarioResponse() {
-}
+
+import java.util.Set;
+
+
+public record UsuarioResponse(
+        String username,
+        Set<String> roles
+) {}

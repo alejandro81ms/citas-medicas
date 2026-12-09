@@ -1,4 +1,4 @@
-package com.alejandro.commons.exceptions;
+package com.alejandro.auth.exceptions.exceptions;
 
 public class ConflictoException extends RuntimeException {
     public ConflictoException(String message) {

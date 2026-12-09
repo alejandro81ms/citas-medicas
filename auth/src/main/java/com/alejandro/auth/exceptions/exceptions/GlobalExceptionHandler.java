@@ -1,11 +1,17 @@
-package com.alejandro.commons.exceptions;
+package com.alejandro.auth.exceptions.exceptions;
 
+
+import com.alejandro.commons.exceptions.EntidadRelacionadaException;
+import com.alejandro.commons.exceptions.ServicioNoDisponibleException;
 import feign.RetryableException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSourceResolvable;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -50,7 +56,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
 
     }
-    /*
+
     // 409: la base de datos rechazó el dato (unique, foreign key...)
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail handleIntegridad(DataIntegrityViolationException e) {
@@ -59,8 +65,21 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 HttpStatus.CONFLICT,
                 "La operación viola una restricción de datos (duplicado o registro en uso)."
         );
-    } */
+    }
 
+    // 401: credenciales incorrectas en api/login
+    @ExceptionHandler(BadCredentialsException.class)
+    public ProblemDetail handeIntegridad(BadCredentialsException e){
+        log.warn("Login fallido: {} ", e.getMessage());
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Credenciales inválidas");
+    }
+
+    // 404: usuario no encontrado en /api/login
+    @ExceptionHandler(UsernameNotFoundException.class)
+    public ProblemDetail handleUsernameNotFoundException(UsernameNotFoundException e){
+        log.warn("Usuario no encontrado: {}", e.getMessage());
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
 
 
     //503: el servicio remoto está caido o no responde

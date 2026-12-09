@@ -83,10 +83,16 @@ public class Cita {
 
     private void validarEliminacionPermitida(){
         validarNoEliminada();
+
+        if (!estadoCita.isEliminable())
+            throw new ConflictoException("La cita con estado "+ estadoCita + " No puede eliminarse");
     }
 
     public void validarActualizacionPermitida(){
         validarNoEliminada();
+
+        if (!estadoCita.isActualizable())
+            throw new ConflictoException("La cita con estado "+ estadoCita + " No puede actualizarse");
     }
 
     public void actualizar(
@@ -107,7 +113,12 @@ public class Cita {
 
         if (nuevoEstado == null)
             throw new DatoInvalidoException("El nuevo estado de la cita es requerido");
-        this.estadoCita = estadoCita;
+
+        if (!estadoCita.puedeCambiarA(nuevoEstado))
+            throw new ConflictoException("La cita con estao "+ estadoCita +
+                    " solo puede cambiar a: " + estadoCita.puedeCambiar());
+
+        this.estadoCita = nuevoEstado;
     }
 
     public void eliminar(){

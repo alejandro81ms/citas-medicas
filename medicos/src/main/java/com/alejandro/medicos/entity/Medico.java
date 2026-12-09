@@ -118,6 +118,8 @@ public class Medico {
 
         if (disponibilidad == null)
             throw new DatoInvalidoException("La disponibilidad es requerida");
+
+        this.disponibilidad = disponibilidad;
     }
 
 
